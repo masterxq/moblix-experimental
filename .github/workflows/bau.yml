@@ -38,3 +38,14 @@ jobs:
     with:
       pakete: ${{ inputs.pakete || '' }}
       neu: ${{ inputs.neu == true }}
+
+  # Publishes to the APT registry codeberg.org/moblix, suite REG_SUITE of pakete.conf (experimental): only from
+  # main and never a run that was started with additional packages.
+  registry:
+    needs: pakete
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && inputs.pakete == '' }}
+    uses: masterxq/pocket-debs/.github/workflows/registry.yml@main
+    with:
+      artefakte: '*_*'
+    secrets:
+      CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}

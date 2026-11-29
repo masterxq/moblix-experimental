@@ -20,8 +20,10 @@ submodule) on the GitHub arm64 runner for every push to `main`, for pull request
 recipes whose input key changed are built, in the stages of the build order below (a stage takes the packages of
 the earlier ones from the same run); results and compiler caches are kept in the Actions cache of this repository.
 Every run uploads one artifact per package (`<source>_<version>`) and `apt-repo` with the whole APT repository
-(`./bau.sh holen <source...>|alle` puts the artifacts of `main` into `out/repo`). The packages are not published to
-an APT registry yet; the suite for that is `experimental` (`REG_SUITE` in `pakete.conf`).
+(`./bau.sh holen <source...>|alle` puts the artifacts of `main` into `out/repo`). Runs on `main` publish the packages
+to the APT registry of the organisation [moblix on Codeberg](https://codeberg.org/moblix/-/packages), suite
+`experimental` (`REG_SUITE` in `pakete.conf`), component `main`, with the workflow `registry.yml` of pocket-debs;
+its cleanup keeps one version per package within this suite only.
 
 ## Packages
 
