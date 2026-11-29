@@ -1,0 +1,30 @@
+Description: packaging of Debian 6.7.4-1 for kscreenlocker master
+ Upstream removed the greeter theme stub org.kde.passworddialog (usr/share/ksmserver/screenlocker/, only
+ metadata.desktop): kde-config-screenlocker no longer installs usr/share/ksmserver/. New files: the
+ authentication worker kscreenlocker_worker and the type information of the greeter's QML module
+ org.kde.kscreenlocker go with the greeter into libkscreenlocker6, the settings description
+ kscreenlockersettings.kcfg into kde-config-screenlocker.
+License: the license of debian/ of the Debian source package (debian/copyright)
+
+diff -ruN a/debian/kde-config-screenlocker.install b/debian/kde-config-screenlocker.install
+--- a/debian/kde-config-screenlocker.install
++++ b/debian/kde-config-screenlocker.install
+@@ -1,7 +1,7 @@
+ usr/lib/${DEB_HOST_MULTIARCH}/qt6/plugins/plasma/kcms/systemsettings/kcm_screenlocker.so
+ usr/share/applications/kcm_screenlocker.desktop
++usr/share/config.kcfg/kscreenlockersettings.kcfg
+ usr/share/knotifications6/ksmserver.notifyrc
+-usr/share/ksmserver/
+ usr/share/locale/*/*/kcm_screenlocker.mo
+ usr/share/locale/*/*/kscreenlocker.mo
+ usr/share/locale/*/*/kscreenlocker_greet.mo
+diff -ruN a/debian/libkscreenlocker6.install b/debian/libkscreenlocker6.install
+--- a/debian/libkscreenlocker6.install
++++ b/debian/libkscreenlocker6.install
+@@ -2,4 +2,6 @@
+ usr/lib/${DEB_HOST_MULTIARCH}/libKScreenLocker.so.6
+ usr/lib/${DEB_HOST_MULTIARCH}/libKScreenLocker.so.6.*
+ usr/lib/${DEB_HOST_MULTIARCH}/libexec/kscreenlocker_greet
++usr/lib/${DEB_HOST_MULTIARCH}/libexec/kscreenlocker_worker
++usr/lib/${DEB_HOST_MULTIARCH}/qt6/qml/org/kde/kscreenlocker/
+ usr/share/qlogging-categories6/kscreenlocker.categories

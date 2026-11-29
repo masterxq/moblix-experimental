@@ -1,0 +1,3 @@
+[submodule "pocket-debs"]
+	path = pocket-debs
+	url = https://github.com/masterxq/pocket-debs.git

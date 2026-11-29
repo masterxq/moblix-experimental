@@ -1,0 +1,25 @@
+Description: packaging of Debian 6.7.4-1 for xdg-desktop-portal-kde master
+ Upstream replaced the fake input Wayland protocol with libei and links KPipeWire and PipeWire directly: build
+ dependencies libei-dev (>= 1.6, see the recipe libei), libkpipewire-dev and libpipewire-0.3-dev.
+License: the license of debian/ of the Debian source package (debian/copyright)
+
+diff -ruN a/debian/control b/debian/control
+--- a/debian/control
++++ b/debian/control
+@@ -15,6 +15,7 @@
+                gettext,
+                kwayland-dev (>= 4:6.7.0~),
+                libcups2-dev,
++               libei-dev (>= 1.6~),
+                libkf6config-dev (>= 6.26.0~),
+                libkf6coreaddons-dev (>= 6.26.0~),
+                libkf6crash-dev (>= 6.26.0~),
+@@ -29,6 +30,8 @@
+                libkf6widgetsaddons-dev (>= 6.26.0~),
+                libkf6windowsystem-dev (>= 6.26.0~),
+                libkirigami-dev (>= 6.26.0~),
++               libkpipewire-dev (>= 6.7.90~),
++               libpipewire-0.3-dev (>= 1.0.9~),
+                libwayland-dev (>= 1.15~),
+                libxkbcommon-dev,
+                plasma-wayland-protocols (>= 1.7.0~),

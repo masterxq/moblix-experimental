@@ -1,0 +1,67 @@
+Description: packaging of Debian 1.5.0-3 for libei 1.6.0
+ The symbols files gain the symbols new in 1.6.0 (text events, eis_set_flag,
+ ei_seat_request_device_with_capabilities); debian/rules checks them at level 4.
+License: the license of debian/ of the Debian source package (debian/copyright)
+
+diff -ruN a/debian/libei1.symbols b/debian/libei1.symbols
+--- a/debian/libei1.symbols
++++ b/debian/libei1.symbols
+@@ -27,6 +27,9 @@
+  ei_device_set_user_data@Base 1.0.0
+  ei_device_start_emulating@Base 1.0.0
+  ei_device_stop_emulating@Base 1.0.0
++ ei_device_text_keysym@Base 1.6.0
++ ei_device_text_utf8@Base 1.6.0
++ ei_device_text_utf8_with_length@Base 1.6.0
+  ei_device_touch_new@Base 1.0.0
+  ei_device_unref@Base 1.0.0
+  ei_disconnect@Base 1.3.901
+@@ -55,6 +58,9 @@
+  ei_event_scroll_get_dy@Base 1.0.0
+  ei_event_scroll_get_stop_x@Base 1.0.0
+  ei_event_scroll_get_stop_y@Base 1.0.0
++ ei_event_text_get_keysym@Base 1.6.0
++ ei_event_text_get_keysym_is_press@Base 1.6.0
++ ei_event_text_get_utf8@Base 1.6.0
+  ei_event_touch_get_id@Base 1.0.0
+  ei_event_touch_get_is_cancel@Base 1.3.901
+  ei_event_touch_get_x@Base 1.0.0
+@@ -109,6 +115,7 @@
+  ei_seat_get_name@Base 1.0.0
+  ei_seat_has_capability@Base 1.0.0
+  ei_seat_ref@Base 1.0.0
++ ei_seat_request_device_with_capabilities@Base 1.6.0
+  ei_seat_set_user_data@Base 1.0.0
+  ei_seat_unbind_capabilities@Base 1.0.0
+  ei_seat_unref@Base 1.0.0
+diff -ruN a/debian/libeis1.symbols b/debian/libeis1.symbols
+--- a/debian/libeis1.symbols
++++ b/debian/libeis1.symbols
+@@ -50,6 +50,9 @@
+  eis_device_set_user_data@Base 1.0.0
+  eis_device_start_emulating@Base 1.0.0
+  eis_device_stop_emulating@Base 1.0.0
++ eis_device_text_keysym@Base 1.6.0
++ eis_device_text_utf8@Base 1.6.0
++ eis_device_text_utf8_with_length@Base 1.6.0
+  eis_device_touch_new@Base 1.0.0
+  eis_device_unref@Base 1.0.0
+  eis_dispatch@Base 1.0.0
+@@ -76,6 +79,9 @@
+  eis_event_scroll_get_stop_x@Base 1.0.0
+  eis_event_scroll_get_stop_y@Base 1.0.0
+  eis_event_seat_has_capability@Base 1.0.0
++ eis_event_text_get_keysym@Base 1.6.0
++ eis_event_text_get_keysym_is_press@Base 1.6.0
++ eis_event_text_get_utf8@Base 1.6.0
+  eis_event_touch_get_id@Base 1.0.0
+  eis_event_touch_get_is_cancel@Base 1.3.901
+  eis_event_touch_get_x@Base 1.0.0
+@@ -138,6 +144,7 @@
+  eis_seat_remove@Base 1.0.0
+  eis_seat_set_user_data@Base 1.0.0
+  eis_seat_unref@Base 1.0.0
++ eis_set_flag@Base 1.6.0
+  eis_set_user_data@Base 1.0.0
+  eis_setup_backend_fd@Base 1.0.0
+  eis_setup_backend_socket@Base 1.0.0

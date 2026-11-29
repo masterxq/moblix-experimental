@@ -1,0 +1,15 @@
+Description: packaging of Debian 4:6.7.4-2 for powerdevil master
+ Upstream uses KNightTime: build dependency knighttime-dev.
+License: the license of debian/ of the Debian source package (debian/copyright)
+
+diff -ruN a/debian/control b/debian/control
+--- a/debian/control
++++ b/debian/control
+@@ -12,6 +12,7 @@
+                cmake (>= 3.16~),
+                extra-cmake-modules (>= 6.26.0~),
+                gettext,
++               knighttime-dev (>= 6.7.90~),
+                libcap-dev,
+                libcap2-bin,
+                libddcutil-dev,

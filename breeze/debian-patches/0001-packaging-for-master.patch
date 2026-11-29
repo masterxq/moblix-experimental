@@ -1,0 +1,23 @@
+Description: packaging of Debian 4:6.7.4-1 for breeze master
+ Upstream installs the configuration schemas: breeze.kcfg (style) in kde-style-breeze-data,
+ breeze-decoration.kcfg (window decoration) in kwin-style-breeze.
+License: the license of debian/ of the Debian source package (debian/copyright)
+
+diff -ruN a/debian/kde-style-breeze-data.install b/debian/kde-style-breeze-data.install
+--- a/debian/kde-style-breeze-data.install
++++ b/debian/kde-style-breeze-data.install
+@@ -3,3 +3,4 @@
+ usr/share/color-schemes
+ usr/share/kstyle
+ usr/share/locale/*/*/breeze_style_config.mo
++usr/share/config.kcfg/breeze.kcfg
+diff -ruN a/debian/kwin-style-breeze.install b/debian/kwin-style-breeze.install
+--- a/debian/kwin-style-breeze.install
++++ b/debian/kwin-style-breeze.install
+@@ -2,5 +2,6 @@
+ usr/lib/${DEB_HOST_MULTIARCH}/qt6/plugins/org.kde.kdecoration3.kcm/kcm_breezedecoration.so
+ usr/lib/${DEB_HOST_MULTIARCH}/qt6/plugins/org.kde.kdecoration3/org.kde.breeze.so
+ usr/share/applications/kcm_breezedecoration.desktop
++usr/share/config.kcfg/breeze-decoration.kcfg
+ usr/share/locale/*/*/breeze_kwin_deco.mo
+ usr/share/locale/*/LC_MESSAGES/breeze_kwin_deco.mo

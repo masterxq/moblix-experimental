@@ -1,0 +1,21 @@
+Description: packaging of Debian 6.7.4-1 for kglobalacceld master
+ Upstream removed the standalone daemon, its autostart entry and systemd unit and the X11 (xcb) platform plugin;
+ kglobalacceld is now only the library KWin runs the shortcut registry with. The package kglobalacceld keeps the
+ logging categories, so packages depending on it stay installable.
+License: the license of debian/ of the Debian source package (debian/copyright)
+
+diff -ruN a/debian/kglobalacceld.install b/debian/kglobalacceld.install
+--- a/debian/kglobalacceld.install
++++ b/debian/kglobalacceld.install
+@@ -1,4 +1 @@
+-etc/xdg/autostart/kglobalacceld.desktop
+-usr/lib/${DEB_HOST_MULTIARCH}/libexec/kglobalacceld
+-usr/lib/systemd/user/plasma-kglobalaccel.service
+ usr/share/qlogging-categories6/kglobalacceld.categories
+diff -ruN a/debian/libkglobalacceld0.install b/debian/libkglobalacceld0.install
+--- a/debian/libkglobalacceld0.install
++++ b/debian/libkglobalacceld0.install
+@@ -1,3 +1,2 @@
+ usr/lib/${DEB_HOST_MULTIARCH}/libKGlobalAccelD.so.0
+ usr/lib/${DEB_HOST_MULTIARCH}/libKGlobalAccelD.so.6.*
+-usr/lib/${DEB_HOST_MULTIARCH}/qt6/plugins/org.kde.kglobalacceld.platforms/KGlobalAccelDXcb.so

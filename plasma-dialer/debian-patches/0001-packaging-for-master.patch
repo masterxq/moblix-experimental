@@ -1,0 +1,48 @@
+Description: packaging of Debian 1:6.7.4-1 for plasma-dialer master
+ Upstream routes call audio with PulseAudioQt instead of callaudiod: build dependencies libkf6pulseaudioqt-dev and
+ libpulse-dev (the PulseAudioQt headers include the PulseAudio headers, libkf6pulseaudioqt-dev does not depend on
+ libpulse-dev), libcallaudio-dev dropped. The QML files moved from src/qml to dialer/qml, call-screen/qml (new
+ separate call screen) and shared/qml; plasma-dialer.qmlfiles follows, so dh_qmldeps finds the QML dependencies.
+ qmldeps.overrides: the new QML modules org.kde.plasma.dialer.shared and org.kde.plasma.callscreen are part of
+ plasma-dialer; Qt5Compat.GraphicalEffects (used by master) comes from qml6-module-qt5compat-graphicaleffects.
+License: the license of debian/ of the Debian source package (debian/copyright)
+
+diff -ruN a/debian/control b/debian/control
+--- a/debian/control
++++ b/debian/control
+@@ -11,7 +11,6 @@
+                cmake (>= 3.16~),
+                extra-cmake-modules (>= 6.26.0~),
+                kirigami-addons-dev (>= 1.3~),
+-               libcallaudio-dev (>= 0.1.4~),
+                libkf6config-dev (>= 6.5.0~),
+                libkf6contacts-dev (>= 6.5.0~),
+                libkf6coreaddons-dev (>= 6.5.0~),
+@@ -22,8 +21,10 @@
+                libkf6modemmanagerqt-dev (>= 6.5.0~),
+                libkf6notifications-dev (>= 6.5.0~),
+                libkf6people-dev (>= 6.5.0~),
++               libkf6pulseaudioqt-dev,
+                libkf6windowsystem-dev (>= 6.5.0~),
+                libphonenumber-dev,
++               libpulse-dev,
+                libwayland-dev,
+                pkg-kde-tools,
+                pkgconf,
+diff -ruN a/debian/plasma-dialer.qmlfiles b/debian/plasma-dialer.qmlfiles
+--- a/debian/plasma-dialer.qmlfiles
++++ b/debian/plasma-dialer.qmlfiles
+@@ -1 +1,4 @@
+--qmlFiles  plasma-dialer/src/qml/**/*.qml
++-qmlFiles
++    plasma-dialer/dialer/qml/**/*.qml
++    plasma-dialer/call-screen/qml/**/*.qml
++    plasma-dialer/shared/qml/**/*.qml
+diff -ruN a/debian/qmldeps.overrides b/debian/qmldeps.overrides
+--- a/debian/qmldeps.overrides
++++ b/debian/qmldeps.overrides
+@@ -1 +1,4 @@
+ org.kde.plasma.dialer plasma-dialer
++org.kde.plasma.dialer.shared plasma-dialer
++org.kde.plasma.callscreen plasma-dialer
++Qt5Compat.GraphicalEffects qml6-module-qt5compat-graphicaleffects

@@ -1,0 +1,32 @@
+Description: packaging of Debian 6.7.4-2 for plasma-union master
+ plasma-workspace master links Union (kcms/style): kde-style-union keeps the development files (headers, CMake
+ package, libUnion.so) that Debian removes because nothing used them. The package stays the single binary package
+ of Debian's packaging. The tools (union-ruleinspector) need zlib now: build dependency zlib1g-dev.
+License: the license of debian/ of the Debian source package (debian/copyright)
+
+diff -ruN a/debian/control b/debian/control
+--- a/debian/control
++++ b/debian/control
+@@ -26,6 +26,7 @@
+                qt6-svg-dev (>= 6.9.0~),
+                xauth <!nocheck>,
+                xvfb <!nocheck>,
++               zlib1g-dev,
+ Standards-Version: 4.7.4
+ Homepage: https://invent.kde.org/plasma/union
+ Vcs-Browser: https://salsa.debian.org/qt-kde-team/kde/plasma-union
+diff -ruN a/debian/rules b/debian/rules
+--- a/debian/rules
++++ b/debian/rules
+@@ -9,11 +9,5 @@
+ override_dh_auto_configure:
+ 	dh_auto_configure -- -DBUILD_TESTING=ON -DBUILD_INPUT_PLASMASVG=OFF
+ 
+-execute_after_dh_auto_install:
+-	# remove development files
+-	rm -f debian/kde-style-union/usr/lib/*/libUnion.so
+-	rm -rf debian/kde-style-union/usr/include/
+-	rm -rf debian/kde-style-union/usr/lib/*/cmake/
+-
+ override_dh_auto_test:
+ 	xvfb-run -a -- dh_auto_test

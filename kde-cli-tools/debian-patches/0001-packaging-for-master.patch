@@ -1,0 +1,16 @@
+Description: packaging of Debian 4:6.7.4-1 for kde-cli-tools master
+ The file types KCM is a QML KCM upstream now (plugins/plasma/kcms/systemsettings/).
+License: the license of debian/ of the Debian source package (debian/copyright)
+
+diff -ruN a/debian/kde-cli-tools.install b/debian/kde-cli-tools.install
+--- a/debian/kde-cli-tools.install
++++ b/debian/kde-cli-tools.install
+@@ -20,7 +20,7 @@
+ usr/bin/plasma-open-settings
+ usr/lib/${DEB_HOST_MULTIARCH}/libexec/kf6/kdeeject
+ usr/lib/${DEB_HOST_MULTIARCH}/libexec/kf6/kdesu
+-usr/lib/${DEB_HOST_MULTIARCH}/qt6/plugins/plasma/kcms/systemsettings_qwidgets/kcm_filetypes.so
++usr/lib/${DEB_HOST_MULTIARCH}/qt6/plugins/plasma/kcms/systemsettings/kcm_filetypes.so
+ usr/share/applications/kcm_filetypes.desktop
+ usr/share/applications/org.kde.keditfiletype.desktop
+ usr/share/applications/org.kde.plasma.settings.open.desktop

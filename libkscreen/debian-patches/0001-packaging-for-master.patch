@@ -1,0 +1,16 @@
+Description: packaging of Debian 4:6.7.4-1 for libkscreen master
+ Upstream removed the out-of-process backends: no backend launcher, no backend plugins (the KWayland backend is
+ part of libKF6Screen, the XRandR backend is gone), no systemd and D-Bus service. libkscreen-bin keeps
+ kscreen-doctor.
+License: the license of debian/ of the Debian source package (debian/copyright)
+
+diff -ruN a/debian/libkscreen-bin.install b/debian/libkscreen-bin.install
+--- a/debian/libkscreen-bin.install
++++ b/debian/libkscreen-bin.install
+@@ -1,6 +1,2 @@
+ usr/bin/kscreen-doctor
+-usr/lib/${DEB_HOST_MULTIARCH}/libexec/kf6/kscreen_backend_launcher
+-usr/lib/${DEB_HOST_MULTIARCH}/qt6/plugins/kf6/kscreen/*
+-usr/lib/systemd/user/plasma-kscreen.service
+-usr/share/dbus-1/services/org.kde.kscreen.service
+ usr/share/zsh/site-functions/_kscreen-doctor

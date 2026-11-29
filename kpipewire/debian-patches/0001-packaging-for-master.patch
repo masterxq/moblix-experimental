@@ -1,0 +1,49 @@
+Description: packaging of Debian 6.7.4-1 for kpipewire master
+ New library libKPipeWireMonitor (monitoring of PipeWire media sessions) in the new package libkpipewiremonitor6,
+ its development symlink in libkpipewire-dev.
+License: the license of debian/ of the Debian source package (debian/copyright)
+
+diff -ruN a/debian/control b/debian/control
+--- a/debian/control
++++ b/debian/control
+@@ -50,12 +50,25 @@
+  .
+  This package contains the library data files.
+ 
++Package: libkpipewiremonitor6
++Architecture: linux-any
++Multi-Arch: same
++Depends: libkpipewire-data (= ${source:Version}),
++         ${misc:Depends},
++         ${plasma-version:Depends},
++         ${shlibs:Depends},
++Description: KDE's Pipewire libraries - libkpipewiremonitor6
++ Components for rendering and recording PipeWire streams using Qt.
++ .
++ This package contains the kpipewiremonitor library.
++
+ Package: libkpipewire-dev
+ Section: libdevel
+ Architecture: linux-any
+ Multi-Arch: same
+ Depends: libkpipewire6 (= ${binary:Version}),
+          libkpipewiredmabuf6 (= ${binary:Version}),
++         libkpipewiremonitor6 (= ${binary:Version}),
+          libkpipewirerecord6 (= ${binary:Version}),
+          libpipewire-0.3-dev (>= 0.3.33~),
+          qml6-module-org-kde-pipewire (= ${binary:Version}),
+diff -ruN a/debian/libkpipewire-dev.install b/debian/libkpipewire-dev.install
+--- a/debian/libkpipewire-dev.install
++++ b/debian/libkpipewire-dev.install
+@@ -2,4 +2,5 @@
+ usr/lib/${DEB_HOST_MULTIARCH}/cmake/
+ usr/lib/${DEB_HOST_MULTIARCH}/libKPipeWire.so
+ usr/lib/${DEB_HOST_MULTIARCH}/libKPipeWireDmaBuf.so
++usr/lib/${DEB_HOST_MULTIARCH}/libKPipeWireMonitor.so
+ usr/lib/${DEB_HOST_MULTIARCH}/libKPipeWireRecord.so
+diff -ruN a/debian/libkpipewiremonitor6.install b/debian/libkpipewiremonitor6.install
+--- a/debian/libkpipewiremonitor6.install
++++ b/debian/libkpipewiremonitor6.install
+@@ -0,0 +1,2 @@
++usr/lib/${DEB_HOST_MULTIARCH}/libKPipeWireMonitor.so.6
++usr/lib/${DEB_HOST_MULTIARCH}/libKPipeWireMonitor.so.6.*

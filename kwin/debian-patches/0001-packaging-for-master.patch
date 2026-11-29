@@ -1,0 +1,29 @@
+Description: packaging of Debian 4:6.7.4-2 for kwin master
+ Upstream installs its data (effects, scripts, tabbox switchers, QML frames) under usr/share/kwin/ again instead
+ of usr/share/kwin-wayland/, and removed the kconf_update helper kwin5_update_default_rules. The new key
+ notification plugin brings kaccess.notifyrc, which goes into kwin-data with kwin.notifyrc.
+License: the license of debian/ of the Debian source package (debian/copyright)
+
+diff -ruN a/debian/kwin-common.install b/debian/kwin-common.install
+--- a/debian/kwin-common.install
++++ b/debian/kwin-common.install
+@@ -1,4 +1,3 @@
+-usr/lib/${DEB_HOST_MULTIARCH}/kconf_update_bin/kwin5_update_default_rules
+ usr/lib/${DEB_HOST_MULTIARCH}/kconf_update_bin/kwin-6.0-delete-desktop-switching-shortcuts
+ usr/lib/${DEB_HOST_MULTIARCH}/kconf_update_bin/kwin-6.0-remove-breeze-tabbox-default
+ usr/lib/${DEB_HOST_MULTIARCH}/kconf_update_bin/kwin-6.0-reset-active-mouse-screen
+diff -ruN a/debian/kwin-data.install b/debian/kwin-data.install
+--- a/debian/kwin-data.install
++++ b/debian/kwin-data.install
+@@ -7,9 +7,10 @@
+ usr/share/doc/*/*/kcontrol/
+ usr/share/icons/*/*/apps/kwin.*
+ usr/share/kconf_update/kwin*.upd
++usr/share/knotifications6/kaccess.notifyrc
+ usr/share/knotifications6/kwin.notifyrc
+ usr/share/knsrcfiles/
+ usr/share/krunner/dbusplugins/kwin-runner-windows.desktop
+-usr/share/kwin-wayland/
++usr/share/kwin/
+ usr/share/locale/
+ usr/share/qlogging-categories6/org_kde_kwin.categories
