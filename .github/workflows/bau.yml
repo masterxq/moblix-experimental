@@ -1,0 +1,40 @@
+# Builds the packages of this repository natively on the GitHub arm64 runner, only those whose inputs changed, with
+# the reusable workflow pakete of pocket-debs (plan, build stages along BAUT_AUF, one artifact per package, apt-repo,
+# cache upkeep; its header describes it). The workflow is used at the commit of the submodule pocket-debs/: raise
+# both together.
+name: bau
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '41 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      pakete:
+        description: 'Additional packages besides the active ones (space separated)'
+        type: string
+        default: ''
+      neu:
+        description: 'Build without the caches and without taking over artifacts'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bau-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  pakete:
+    uses: masterxq/pocket-debs/.github/workflows/pakete.yml@6382b721ac72bee885512357e6d7b57839f5269f
+    permissions:
+      contents: read
+      actions: write
+      pull-requests: read
+    with:
+      pakete: ${{ inputs.pakete || '' }}
+      neu: ${{ inputs.neu == true }}
