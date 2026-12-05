@@ -1,4 +1,4 @@
-# moblix experimental
+# tuxling experimental
 
 KDE Plasma from its development branch (`master`) as Debian packages for Debian `forky`, to reproduce problems with
 the current upstream state on a phone running mainline Linux and to port patches to it. Every source package is the
